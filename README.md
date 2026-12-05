@@ -8,23 +8,24 @@ A practice version of the weekly credit monitoring done by a private credit fund
 
 | Step | File | What it shows |
 |---|---|---|
-| Generate loan tape | `generate_loan_book.py` | 17,000+ loans, 93,000+ instalments, bank deposits, with data errors injected on purpose |
-| Load | `sql/01_load_raw.sql` | Raw files as received, weekly reporting calendar |
-| Data quality | `sql/02_data_quality.sql` | Duplicates, missing dates, impossible values, orphan payments |
-| Clean | `sql/03_clean.sql` | Every fix maps to a data-quality check |
-| Snapshot | `sql/04_weekly_snapshot.sql` | Outstanding principal and days past due for every loan, every week |
-| Weekly health | `sql/05_weekly_health.sql` | PAR1/30/90, collections, 4-week collection efficiency, write-offs |
-| Vintages | `sql/06_vintage.sql` | Cumulative 90+ default rate by cohort and months on book |
-| Roll rates | `sql/07_roll_rates.sql` | Month-on-month movement between DPD buckets |
-| Bank reconciliation | `sql/08_bank_recon.sql` | Reported collections vs cash in the collection account |
+| Generate loan tape | `credit_monitor/generate_loan_book.py` | 17,000+ loans, 93,000+ instalments, bank deposits, with data errors injected on purpose |
+| Load | `credit_monitor/sql/01_load_raw.sql` | Raw files as received, weekly reporting calendar |
+| Data quality | `credit_monitor/sql/02_data_quality.sql` | Duplicates, missing dates, impossible values, orphan payments |
+| Clean | `credit_monitor/sql/03_clean.sql` | Every fix maps to a data-quality check |
+| Snapshot | `credit_monitor/sql/04_weekly_snapshot.sql` | Outstanding principal and days past due for every loan, every week |
+| Weekly health | `credit_monitor/sql/05_weekly_health.sql` | PAR1/30/90, collections, 4-week collection efficiency, write-offs |
+| Vintages | `credit_monitor/sql/06_vintage.sql` | Cumulative 90+ default rate by cohort and months on book |
+| Roll rates | `credit_monitor/sql/07_roll_rates.sql` | Month-on-month movement between DPD buckets |
+| Bank reconciliation | `credit_monitor/sql/08_bank_recon.sql` | Reported collections vs cash in the collection account |
 
 ## See the results without running anything
 
-The report tables are in `data/output/` (CSV): `weekly_health.csv`, `vintage_90plus.csv`, `roll_rates.csv`, `bank_recon.csv`, `dq_results.csv`. The spreadsheet `credit_monitor.xlsx` shows the latest 13 weeks with covenant and reconciliation flags. Raw files are not committed; the generator recreates them exactly (fixed random seed).
+The report tables are in `credit_monitor/data/output/` (CSV): `weekly_health.csv`, `vintage_90plus.csv`, `roll_rates.csv`, `bank_recon.csv`, `dq_results.csv`. The spreadsheet `Emerging Asia Credit Monitor.xlsx` (top level of this repo) shows the latest 13 weeks with covenant and reconciliation flags. Raw files are not committed; the generator recreates them exactly (fixed random seed).
 
 ## Run it
 
 ```powershell
+cd credit_monitor
 python -m venv .venv                    # once: private environment for this project
 .\.venv\Scripts\python -m pip install -r requirements.txt
 .\.venv\Scripts\python generate_loan_book.py   # writes data/raw/
