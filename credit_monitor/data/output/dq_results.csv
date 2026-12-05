@@ -1,0 +1,9 @@
+check_name,table_name,rows_affected,example_id,severity,action
+Duplicate loan_id in loan tape,loans,5,ID-A-000467,High,Keep one row per loan_id; ask originator why the extract duplicates
+Missing origination_date,loans,3,ID-A-004623,High,Exclude from vintage and DPD metrics until originator supplies the date
+Principal <= 0,loans,1,PH-B-011882,High,Quarantine; likely sign error or reversal entry
+Country does not match originator,loans,2,ID-A-002017,Medium,Correct to originator country; confirm with originator
+Duplicate payment record (same loan + instalment),payments,8,ID-A-000732,High,Count once; duplicates inflate collections and understate DPD
+Paid amount > 110% of amount due,payments,6,ID-A-001245,Medium,"Check for fees or mis-keying; principal metrics use the schedule, not the paid amount"
+Payment dated before loan origination,payments,4,ID-A-008169,High,Impossible date; treat as paid on due date and raise with originator
+Payment row with no matching loan,payments,0,,High,Orphan record; exclude and request mapping

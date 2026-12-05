@@ -1,0 +1,4 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/credit_monitor/.venv/Scripts/python.exe",
+    "python.terminal.activateEnvironment": true
+}
